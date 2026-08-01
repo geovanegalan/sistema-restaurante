@@ -63,3 +63,12 @@ Prisma Client → SQLite (dev.db)
     "role": "CLIENTE"
   }
 ]
+
+
+Route: POST /login, schema de body com email e password (schema novo, mais simples que o de register — sem .min(2) no nome, porque nem tem nome aqui).
+
+Controller: recebe, chama o service, responde.
+
+Service: busca o usuário pelo e-mail (findByEmail, você já tem), compara a senha com bcrypt.compare(senhaRecebida, hashSalvo), e se bater, gera o token com app.jwt.sign(...).
+
+Repository: nenhuma função nova necessária — findByEmail já existe.

@@ -5,6 +5,8 @@ import {
 	ZodTypeProvider,
 } from "fastify-type-provider-zod";
 import { userRoutes } from "./routes/user.routes.ts";
+import fastifyJwt from "@fastify/jwt";
+import { authRoutes } from "./routes/auth.routes.ts";
 
 export function buildApp() {
 	const app = Fastify({
@@ -18,7 +20,12 @@ export function buildApp() {
 		return { status: "ok" };
 	});
 
+	app.register(fastifyJwt, {
+		secret: process.env.JWT_SECRET!,
+	});
+
 	app.register(userRoutes);
+	app.register(authRoutes);
 
 	return app;
 }
