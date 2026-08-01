@@ -1,0 +1,56 @@
+// This is your Prisma schema file,
+// learn more about it in the docs: https://pris.ly/d/prisma-schema
+
+generator client {
+  provider = "prisma-client"
+  output   = "../src/generated/prisma"
+}
+
+datasource db {
+  provider = "sqlite"
+  url      = env("DATABASE_URL")
+}
+
+enum Role {
+  CLIENTE
+  ADMIN
+}
+
+enum TableStatus {
+  DISPONIVEL
+  RESERVADA
+  INATIVA
+}
+
+enum  ReserveStatus {
+  ATIVA
+  CANCELADA
+}
+
+
+model User {
+  id    Int     @id @default(autoincrement())
+  name  String
+  email String  @unique
+  password  String 
+  role Role @default(CLIENTE)
+  reservas Reserve[]
+}
+
+model Table {
+  id    Int     @id @default(autoincrement())
+  name  Int     @unique
+  capacity Int
+  status TableStatus @default(DISPONIVEL)
+  reservas Reserve[]
+}
+
+model Reserve {
+  id        Int     @id @default(autoincrement())
+  userId  Int
+  tableId Int 
+  date DateTime
+  status ReserveStatus
+  user  User  @relation(fields: [userId], references: [id])
+  table Table @relation(fields:[tableId], references: [id])
+}

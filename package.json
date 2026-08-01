@@ -1,0 +1,29 @@
+{
+	"name": "sistema-restaurante",
+	"version": "1.0.0",
+	"description": "",
+	"main": "index.js",
+	"scripts": {
+		"dev": "tsx watch src/server.ts",
+		"studio": "npx prisma studio"
+	},
+	"keywords": [],
+	"author": "",
+	"license": "ISC",
+	"type": "module",
+	"devDependencies": {
+		"@types/bcrypt": "^6.0.0",
+		"@types/node": "^26.1.2",
+		"prisma": "^6.19.3",
+		"tsx": "^4.23.1",
+		"typescript": "^7.0.2"
+	},
+	"dependencies": {
+		"@prisma/client": "^6.19.3",
+		"bcrypt": "^6.0.0",
+		"dotenv": "^17.4.2",
+		"fastify": "^5.10.0",
+		"fastify-type-provider-zod": "^7.0.0",
+		"zod": "^4.4.3"
+	}
+}

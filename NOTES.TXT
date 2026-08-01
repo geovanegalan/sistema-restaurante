@@ -1,0 +1,48 @@
+import type { FastifyPluginAsyncZod } from 'fastify-type-provider-zod'
+import { z } from 'zod'
+
+export const nomeDoRecursoRoutes: FastifyPluginAsyncZod = async (app) => {
+  app.post('/caminho-da-rota', {
+    schema: {
+      body: z.object({
+        campo: z.string(),
+      }),
+    },
+  }, async (request, reply) => {
+    const { campo } = request.body
+    return reply.status(201).send({ campo })
+  })
+} 
+
+
+Front-end (React)
+   │  fetch/axios faz um POST http://localhost:3333/register
+   │  com { name, email, password } no corpo da requisição
+   ▼
+Route (user.routes.ts)
+   │  Fastify recebe a requisição HTTP.
+   │  ANTES de qualquer código seu rodar, o Zod (via schema.body)
+   │  valida o formato dos dados. Se inválido, já responde 400
+   │  sozinho e para tudo aqui.
+   ▼
+Controller (user.controller.ts)
+   │  Recebe request/reply. Não sabe nada de regra de negócio.
+   │  Extrai o que precisa de request.body, chama o service,
+   │  e depois traduz o resultado (ou erro) em resposta HTTP
+   │  (status code + JSON).
+   ▼
+Service (user.service.ts)
+   │  Aqui mora a regra de negócio: checa e-mail duplicado,
+   │  gera hash da senha com bcrypt. Não sabe nada de HTTP
+   │  (não conhece request/reply), nem sabe como o Prisma
+   │  funciona por dentro — só chama o repository.
+   ▼
+Repository (user.repository.ts)
+   │  Só sabe conversar com o Prisma. Recebe dados já prontos
+   │  (senha já hasheada) e executa create/findUnique/etc.
+   ▼
+Prisma Client → SQLite (dev.db)
+   │  Executa o SQL de verdade, salva/busca o registro.
+   ▼
+   (resposta sobe de volta, camada por camada, até o Fastify
+    devolver o JSON final pro front-end)
