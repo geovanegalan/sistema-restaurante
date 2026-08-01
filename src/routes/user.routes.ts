@@ -10,6 +10,10 @@ import {
 	registerUserController,
 	updateUserController,
 } from "../controllers/user.controller.ts";
+import {
+	authenticate,
+	authorizeAdmin,
+} from "../middlewares/auth.middlawares.ts";
 
 const paramsSchema = z.object({
 	id: z.coerce.number(),
@@ -28,7 +32,7 @@ export const userRoutes: FastifyPluginAsyncZod = async (app) => {
 		},
 	);
 
-	app.get("/users", async (_, reply) => {
+	app.get("/users", { preHandler: [authenticate] }, async (_, reply) => {
 		return getUsersController(_, reply);
 	});
 
@@ -52,7 +56,9 @@ export const userRoutes: FastifyPluginAsyncZod = async (app) => {
 			schema: {
 				params: paramsSchema,
 			},
+			preHandler: [authenticate, authorizeAdmin],
 		},
+
 		async (request, reply) => {
 			const { id } = request.params;
 
