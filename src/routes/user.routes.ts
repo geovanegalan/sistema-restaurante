@@ -5,6 +5,7 @@ import {
 	updateBodySchema,
 } from "../schemas/user.schemas.ts";
 import {
+	deleteUserController,
 	getUsersController,
 	registerUserController,
 	updateUserController,
@@ -55,7 +56,7 @@ export const userRoutes: FastifyPluginAsyncZod = async (app) => {
 		async (request, reply) => {
 			const { id } = request.params;
 
-			return reply.code(204).send();
+			return deleteUserController(request, reply, id);
 		},
 	);
 };

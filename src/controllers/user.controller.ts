@@ -1,5 +1,6 @@
 import { FastifyReply, FastifyRequest } from "fastify";
 import {
+	deleteUserService,
 	getUsers,
 	registerUser,
 	updateUser,
@@ -58,5 +59,23 @@ export async function updateUserController(
 			console.error("Aconteceu um erro inesperado:", error);
 			reply.code(500).send("Erro inesperado");
 		}
+	}
+}
+
+export async function deleteUserController(
+	_: FastifyRequest,
+	reply: FastifyReply,
+	id: number,
+) {
+	try {
+		await deleteUserService(id);
+		return reply.code(204).send();
+	} catch (error) {
+		if (error instanceof Error) {
+			console.error(error);
+			reply.code(404).send({ message: "Usuário não encontrado" });
+		}
+		console.error("Aconteceu um erro inesperado", error);
+		reply.code(500).send("Erro inesperado");
 	}
 }

@@ -1,6 +1,8 @@
 import { User } from "../generated/prisma/client.ts";
+import { Prisma } from "../generated/prisma/client.ts";
 import {
 	create,
+	deleteUser,
 	findAll,
 	findByEmail,
 	update,
@@ -30,8 +32,7 @@ export async function registerUser(
 
 	const createdUser = await create(newUser);
 
-	const { password, ...userData } = createdUser;
-	return userData;
+	return createdUser;
 }
 
 export async function getUsers(): Promise<Omit<User, "password">[]> {
@@ -46,7 +47,8 @@ export async function updateUser(
 ): Promise<Omit<User, "password">> {
 	if (data.email) {
 		const checkEmail = await findByEmail(data.email);
-		if (checkEmail)
+		const checkEmailId = checkEmail?.id;
+		if (checkEmail && checkEmailId !== id)
 			throw new Error("Falha ao atualizar e-mail! E-mail já existente");
 	}
 
@@ -58,6 +60,15 @@ export async function updateUser(
 
 	const updatedUser = await update(data, id);
 
-	const { password, ...userData } = updatedUser;
-	return userData;
+	return updatedUser;
+}
+
+export async function deleteUserService(id: number): Promise<void> {
+	try {
+		await deleteUser(id);
+	} catch (error) {
+		if (error instanceof Prisma.PrismaClientKnownRequestError) {
+			if (error.code === "P2025") throw new Error("Usuário não encontrado");
+		}
+	}
 }

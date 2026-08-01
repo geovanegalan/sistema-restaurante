@@ -46,3 +46,20 @@ Prisma Client → SQLite (dev.db)
    ▼
    (resposta sobe de volta, camada por camada, até o Fastify
     devolver o JSON final pro front-end)
+
+
+
+    [
+  {
+    "id": 1,
+    "name": "Geovane",
+    "email": "galan@teste.com",
+    "role": "CLIENTE"
+  },
+  {
+    "id": 2,
+    "name": "Juma Beatriz",
+    "email": "jumamad@teste.com",
+    "role": "CLIENTE"
+  }
+]

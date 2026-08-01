@@ -10,6 +10,7 @@ type CreateUserInput = {
 export async function create(data: CreateUserInput) {
 	return db.user.create({
 		data,
+		select: { id: true, name: true, email: true, role: true },
 	});
 }
 
@@ -29,5 +30,12 @@ export async function update(data: UpdateUserInput, id: number) {
 	return db.user.update({
 		where: { id },
 		data,
+		select: { id: true, name: true, email: true, role: true },
+	});
+}
+
+export async function deleteUser(id: number) {
+	return db.user.delete({
+		where: { id },
 	});
 }
