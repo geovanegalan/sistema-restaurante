@@ -10,7 +10,11 @@ import { authRoutes } from "./routes/auth.routes.ts";
 
 export function buildApp() {
 	const app = Fastify({
-		logger: true,
+		logger: {
+			transport: {
+				target: "pino-pretty",
+			},
+		},
 	}).withTypeProvider<ZodTypeProvider>();
 
 	app.setValidatorCompiler(validatorCompiler);
