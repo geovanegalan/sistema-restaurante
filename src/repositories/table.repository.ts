@@ -1,4 +1,5 @@
 import { db } from "../lib/prisma.ts";
+import { UpdateTableInput } from "../schemas/table.schemas.ts";
 
 type CreateTableInput = {
 	name: number;
@@ -18,5 +19,18 @@ export async function findByTableName(name: number) {
 export async function createTable(data: CreateTableInput) {
 	return db.table.create({
 		data,
+	});
+}
+
+export async function updateTable(id: number, data: UpdateTableInput) {
+	return db.table.update({
+		where: { id },
+		data,
+	});
+}
+
+export async function deleteTable(id: number) {
+	return db.table.delete({
+		where: { id },
 	});
 }

@@ -73,7 +73,7 @@ export async function deleteUserController(
 	} catch (error) {
 		if (error instanceof Error) {
 			console.error(error);
-			reply.code(404).send({ message: "Usuário não encontrado" });
+			return reply.code(404).send({ message: "Usuário não encontrado" });
 		}
 		console.error("Aconteceu um erro inesperado", error);
 		reply.code(500).send("Erro inesperado");

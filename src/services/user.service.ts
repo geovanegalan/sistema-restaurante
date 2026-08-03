@@ -71,4 +71,6 @@ export async function deleteUserService(id: number): Promise<void> {
 			if (error.code === "P2025") throw new Error("Usuário não encontrado");
 		}
 	}
+
+	// TRATAR ERRO
 }
