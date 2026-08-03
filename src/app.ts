@@ -7,6 +7,7 @@ import {
 import { userRoutes } from "./routes/user.routes.ts";
 import fastifyJwt from "@fastify/jwt";
 import { authRoutes } from "./routes/auth.routes.ts";
+import { tableRoutes } from "./routes/table.routes.ts";
 
 export function buildApp() {
 	const app = Fastify({
@@ -28,8 +29,9 @@ export function buildApp() {
 		secret: process.env.JWT_SECRET!,
 	});
 
-	app.register(userRoutes);
 	app.register(authRoutes);
+	app.register(userRoutes);
+	app.register(tableRoutes);
 
 	return app;
 }

@@ -1,9 +1,9 @@
 import type { FastifyPluginAsyncZod } from "fastify-type-provider-zod";
-import { z } from "zod";
 import {
 	registerBodySchema,
 	updateBodySchema,
 } from "../schemas/user.schemas.ts";
+import { paramsSchema } from "../schemas/params.schema.ts";
 import {
 	deleteUserController,
 	getUsersController,
@@ -13,11 +13,7 @@ import {
 import {
 	authenticate,
 	authorizeAdmin,
-} from "../middlewares/auth.middlawares.ts";
-
-const paramsSchema = z.object({
-	id: z.coerce.number(),
-});
+} from "../middlewares/auth.middlewares.ts";
 
 export const userRoutes: FastifyPluginAsyncZod = async (app) => {
 	app.post(
