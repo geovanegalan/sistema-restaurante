@@ -22,11 +22,11 @@ enum TableStatus {
   INATIVA
 }
 
-enum  ReserveStatus {
+enum  ReservationStatus {
+  CONCLUIDA
   ATIVA
   CANCELADA
 }
-
 
 model User {
   id    Int     @id @default(autoincrement())
@@ -34,7 +34,7 @@ model User {
   email String  @unique
   password  String 
   role Role @default(CLIENTE)
-  reservas Reserve[]
+  reservations Reservation[]
 }
 
 model Table {
@@ -42,15 +42,15 @@ model Table {
   name  Int     @unique
   capacity Int
   status TableStatus @default(DISPONIVEL)
-  reservas Reserve[]
+  reservations Reservation[]
 }
 
-model Reserve {
+model Reservation {
   id        Int     @id @default(autoincrement())
   userId  Int
   tableId Int 
   date DateTime
-  status ReserveStatus
+  status ReservationStatus
   user  User  @relation(fields: [userId], references: [id])
   table Table @relation(fields:[tableId], references: [id])
 }
