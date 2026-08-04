@@ -8,7 +8,6 @@ import {
 } from "../repositories/table.repository.ts";
 import { Table } from "../generated/prisma/client.ts";
 import { TableInput, UpdateTableInput } from "../schemas/table.schemas.ts";
-import { error } from "node:console";
 
 export async function getTables(): Promise<Table[]> {
 	const tables = await findAllTables();

@@ -75,12 +75,9 @@ Repository: nenhuma função nova necessária — findByEmail já existe.
 
 
 
-model Table {
-  id    Int     @id @default(autoincrement())
-  name  Int     @unique
-  capacity Int
-  status TableStatus @default(DISPONIVEL)
-  reservas Reserve[]
+enum Role {
+  CLIENTE
+  ADMIN
 }
 
 enum TableStatus {
@@ -89,7 +86,39 @@ enum TableStatus {
   INATIVA
 }
 
+enum  ReservationStatus {
+  CONCLUIDA
+  ATIVA
+  CANCELADA
+}
 
+model User {
+  id    Int     @id @default(autoincrement())
+  name  String
+  email String  @unique
+  password  String 
+  role Role @default(CLIENTE)
+  reservations Reservation[]
+}
+
+model Table {
+  id    Int     @id @default(autoincrement())
+  name  Int     @unique
+  capacity Int
+  status TableStatus @default(DISPONIVEL)
+  reservations Reservation[]
+}
+
+model Reservation {
+  id        Int     @id @default(autoincrement())
+  userId  Int
+  tableId Int 
+  date DateTime
+  status ReservationStatus
+  
+  user  User  @relation(fields: [userId], references: [id])
+  table Table @relation(fields:[tableId], references: [id])
+}
 {
   "email": "jumamad@teste.com",
   "password": "123456"

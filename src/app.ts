@@ -8,6 +8,7 @@ import { userRoutes } from "./routes/user.routes.ts";
 import fastifyJwt from "@fastify/jwt";
 import { authRoutes } from "./routes/auth.routes.ts";
 import { tableRoutes } from "./routes/table.routes.ts";
+import { reservationRoutes } from "./routes/reservation.routes.ts";
 
 export function buildApp() {
 	const app = Fastify({
@@ -32,6 +33,7 @@ export function buildApp() {
 	app.register(authRoutes);
 	app.register(userRoutes);
 	app.register(tableRoutes);
+	app.register(reservationRoutes);
 
 	return app;
 }
