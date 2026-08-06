@@ -4,6 +4,10 @@ import {
 	createReservationService,
 	getReservationsService,
 } from "../services/reservation.service.ts";
+import {
+	cancelReservation,
+	completeReservation,
+} from "../repositories/reservation.repository.ts";
 
 export async function createResController(
 	request: FastifyRequest<{
@@ -32,6 +36,48 @@ export async function getResController(_: FastifyRequest, reply: FastifyReply) {
 
 		reply.code(200).send(response);
 	} catch (error: unknown) {
+		console.error("Aconteceu um erro inesperado!");
+		reply.code(500).send("Erro inesperado");
+	}
+}
+
+export async function cancelResController(
+	_: FastifyRequest,
+	reply: FastifyReply,
+	id: number,
+) {
+	try {
+		const response = await cancelReservation(id);
+
+		return reply.code(201).send(response);
+	} catch (error: unknown) {
+		if (error instanceof Error) {
+			console.error(error.message);
+			reply.code(401).send({ message: error.message });
+			return;
+		}
+
+		console.error("Aconteceu um erro inesperado!");
+		reply.code(500).send("Erro inesperado");
+	}
+}
+
+export async function completeResController(
+	_: FastifyRequest,
+	reply: FastifyReply,
+	id: number,
+) {
+	try {
+		const response = await completeReservation(id);
+
+		return reply.code(201).send(response);
+	} catch (error: unknown) {
+		if (error instanceof Error) {
+			console.error(error.message);
+			reply.code(401).send({ message: error.message });
+			return;
+		}
+
 		console.error("Aconteceu um erro inesperado!");
 		reply.code(500).send("Erro inesperado");
 	}

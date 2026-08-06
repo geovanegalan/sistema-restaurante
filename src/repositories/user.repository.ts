@@ -39,3 +39,9 @@ export async function deleteUser(id: number) {
 		where: { id },
 	});
 }
+
+export async function findUserByID(id: number) {
+	return db.user.findUnique({
+		where: { id },
+	});
+}

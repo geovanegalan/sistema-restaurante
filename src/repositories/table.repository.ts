@@ -34,3 +34,9 @@ export async function deleteTable(id: number) {
 		where: { id },
 	});
 }
+
+export async function findTableByID(id: number) {
+	return db.table.findUnique({
+		where: { id },
+	});
+}
