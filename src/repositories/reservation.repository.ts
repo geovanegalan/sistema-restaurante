@@ -29,3 +29,7 @@ export async function createReservation(data: CreatResInput) {
 
 	return newReservation;
 }
+
+export async function findAllReservations() {
+	return db.reservation.findMany();
+}
