@@ -1,9 +1,6 @@
-import { check } from "zod";
 import { db } from "../lib/prisma.ts";
+import { ReservationStatus } from "../generated/prisma/enums.ts";
 import { resUpdateInput } from "../schemas/reservation.schemas.ts";
-import { findTableByID } from "./table.repository.ts";
-import { findUserByID } from "./user.repository.ts";
-import { ReservationStatus, Role } from "../generated/prisma/enums.ts";
 
 type CreatResInput = {
 	userId: number;
@@ -54,10 +51,7 @@ export async function findReservationByID(id: number) {
 	});
 }
 
-export async function updateReservationStatus(
-	id: number,
-	status: ReservationStatus,
-) {
+async function updateReservationStatus(id: number, status: ReservationStatus) {
 	return db.$transaction(async (tx) => {
 		const result = await tx.reservation.updateMany({
 			where: { id, status: "ATIVA" },
@@ -91,4 +85,28 @@ export async function cancelReservation(id: number) {
 
 export async function completeReservation(id: number) {
 	return await updateReservationStatus(id, "CONCLUIDA");
+}
+
+export async function updateReservation(id: number, data: resUpdateInput) {
+	return db.$transaction(async (tx) => {
+		const reservation = await tx.reservation.findUnique({
+			where: { id },
+		});
+
+		if (!reservation) throw new Error("Reserva não encontrada!");
+
+		if (data.tableId !== undefined && data.tableId !== reservation.tableId) {
+			const checkTable = await tx.table.updateMany({
+				where: { id: data.tableId, status: "DISPONIVEL" },
+				data: { status: "RESERVADA" },
+			});
+
+			if (checkTable.count === 0) {
+				throw new Error("Mesa indisponível!");
+			}
+		}
+
+		if (data.date !== undefined) {
+		}
+	});
 }

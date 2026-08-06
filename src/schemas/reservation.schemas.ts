@@ -15,10 +15,8 @@ export const reservationForInput = reservationBodySchema.extend({
 export type ReservationInput = z.infer<typeof reservationForInput>;
 
 export const resUpdateSchema = z.object({
-	userId: z.coerce.number().optional(),
 	tableId: z.coerce.number().optional(),
 	date: z.coerce.date().optional(),
-	status: z.enum(ReservationStatus).optional(),
 });
 
 export type resUpdateInput = z.infer<typeof resUpdateSchema>;
