@@ -31,8 +31,8 @@ export const reservationRoutes: FastifyPluginAsyncZod = async (app) => {
 		{
 			preHandler: [authenticate],
 		},
-		async (_, reply) => {
-			return getResController(_, reply);
+		async (request, reply) => {
+			return getResController(request, reply);
 		},
 	);
 

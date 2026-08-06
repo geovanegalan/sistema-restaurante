@@ -3,7 +3,7 @@ import { db } from "../lib/prisma.ts";
 import { resUpdateInput } from "../schemas/reservation.schemas.ts";
 import { findTableByID } from "./table.repository.ts";
 import { findUserByID } from "./user.repository.ts";
-import { ReservationStatus } from "../generated/prisma/enums.ts";
+import { ReservationStatus, Role } from "../generated/prisma/enums.ts";
 
 type CreatResInput = {
 	userId: number;
@@ -37,6 +37,21 @@ export async function createReservation(data: CreatResInput) {
 
 export async function findAllReservations() {
 	return db.reservation.findMany();
+}
+
+export async function findReservations(id: number) {
+	return db.reservation.findMany({
+		where: { userId: id },
+		orderBy: {
+			date: "desc",
+		},
+	});
+}
+
+export async function findReservationByID(id: number) {
+	return db.reservation.findUnique({
+		where: { id },
+	});
 }
 
 export async function updateReservationStatus(

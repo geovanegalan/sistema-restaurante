@@ -1,13 +1,11 @@
 import { FastifyReply, FastifyRequest } from "fastify";
 import { ReservationInputController } from "../schemas/reservation.schemas.ts";
 import {
+	cancelResService,
 	createReservationService,
 	getReservationsService,
 } from "../services/reservation.service.ts";
-import {
-	cancelReservation,
-	completeReservation,
-} from "../repositories/reservation.repository.ts";
+import { completeReservation } from "../repositories/reservation.repository.ts";
 
 export async function createResController(
 	request: FastifyRequest<{
@@ -30,9 +28,14 @@ export async function createResController(
 	}
 }
 
-export async function getResController(_: FastifyRequest, reply: FastifyReply) {
+export async function getResController(
+	request: FastifyRequest,
+	reply: FastifyReply,
+) {
 	try {
-		const response = await getReservationsService();
+		const authUser = request.user;
+
+		const response = await getReservationsService(authUser);
 
 		reply.code(200).send(response);
 	} catch (error: unknown) {
@@ -42,12 +45,14 @@ export async function getResController(_: FastifyRequest, reply: FastifyReply) {
 }
 
 export async function cancelResController(
-	_: FastifyRequest,
+	request: FastifyRequest,
 	reply: FastifyReply,
 	id: number,
 ) {
 	try {
-		const response = await cancelReservation(id);
+		const authUser = request.user;
+
+		const response = await cancelResService(id, authUser);
 
 		return reply.code(201).send(response);
 	} catch (error: unknown) {

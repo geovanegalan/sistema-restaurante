@@ -7,7 +7,7 @@ declare module "@fastify/jwt" {
 		payload: { id: number; role: Role }; // payload type is used for signing and verifying
 		user: {
 			id: number;
-			role: string;
+			role: Role;
 		}; // user type is return type of `request.user` object
 	}
 }
