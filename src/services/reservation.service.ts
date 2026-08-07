@@ -25,7 +25,7 @@ export async function createReservationService(
 export async function getReservationsService(
 	user: AuthUser,
 ): Promise<Reservation[]> {
-	if (user.role === "ADMIN") {
+	if (user.role === Role.ADMIN) {
 		return await findAllReservations();
 	}
 
@@ -36,7 +36,7 @@ export async function cancelResService(
 	id: number,
 	user: AuthUser,
 ): Promise<{ reservation: Reservation; table: Table }> {
-	if (user.role === "ADMIN") return await cancelReservation(id);
+	if (user.role === Role.ADMIN) return await cancelReservation(id);
 
 	const reservation = await findReservationByID(id);
 
@@ -68,7 +68,7 @@ export async function updateResService(
 
 	if (!reservation) throw new Error("Reserva não encontrada!");
 
-	if (reservation.userId !== user.id && user.role !== "ADMIN")
+	if (reservation.userId !== user.id && user.role !== Role.ADMIN)
 		throw new Error("Não autorizado!");
 
 	return await updateReservation(id, data);

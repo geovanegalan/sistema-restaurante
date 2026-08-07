@@ -26,9 +26,15 @@ export async function createResController(
 		const response = await createReservationService(data);
 
 		return reply.code(201).send(response);
-	} catch (error: unknown) {
+	} catch (error) {
+		if (error instanceof Error) {
+			console.error(error.message);
+			reply.code(401).send({ message: error.message });
+			return;
+		}
+
 		console.error("Aconteceu um erro inesperado!");
-		reply.code(500).send("Erro inesperado");
+		reply.code(500).send("Erro inesperado!");
 	}
 }
 
@@ -58,7 +64,7 @@ export async function cancelResController(
 
 		const response = await cancelResService(id, authUser);
 
-		return reply.code(201).send(response);
+		return reply.code(200).send(response);
 	} catch (error: unknown) {
 		if (error instanceof Error) {
 			console.error(error.message);
@@ -80,7 +86,7 @@ export async function completeResController(
 		const authUser = request.user;
 		const response = await completeResService(id, authUser);
 
-		return reply.code(201).send(response);
+		return reply.code(200).send(response);
 	} catch (error: unknown) {
 		if (error instanceof Error) {
 			console.error(error.message);
@@ -106,7 +112,7 @@ export async function updateResController(
 
 		const response = await updateResService(id, data, authUser);
 
-		return reply.code(201).send(response);
+		return reply.code(200).send(response);
 	} catch (error) {
 		if (error instanceof Error) {
 			console.error(error.message);
