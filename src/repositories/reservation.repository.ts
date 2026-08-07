@@ -104,6 +104,13 @@ export async function updateReservation(id: number, data: resUpdateInput) {
 			if (checkTable.count === 0) {
 				throw new Error("Mesa indisponível!");
 			}
+
+			await tx.table.update({
+				where: { id: reservation.tableId },
+				data: {
+					status: "DISPONIVEL",
+				},
+			});
 		}
 
 		return tx.reservation.update({
