@@ -1,11 +1,15 @@
 import { FastifyReply, FastifyRequest } from "fastify";
-import { ReservationInputController } from "../schemas/reservation.schemas.ts";
+import {
+	ReservationInputController,
+	resUpdateInput,
+} from "../schemas/reservation.schemas.ts";
 import {
 	cancelResService,
+	completeResService,
 	createReservationService,
 	getReservationsService,
+	updateResService,
 } from "../services/reservation.service.ts";
-import { completeReservation } from "../repositories/reservation.repository.ts";
 
 export async function createResController(
 	request: FastifyRequest<{
@@ -68,12 +72,13 @@ export async function cancelResController(
 }
 
 export async function completeResController(
-	_: FastifyRequest,
+	request: FastifyRequest,
 	reply: FastifyReply,
 	id: number,
 ) {
 	try {
-		const response = await completeReservation(id);
+		const authUser = request.user;
+		const response = await completeResService(id, authUser);
 
 		return reply.code(201).send(response);
 	} catch (error: unknown) {
@@ -85,5 +90,31 @@ export async function completeResController(
 
 		console.error("Aconteceu um erro inesperado!");
 		reply.code(500).send("Erro inesperado");
+	}
+}
+
+export async function updateResController(
+	request: FastifyRequest<{
+		Body: resUpdateInput;
+	}>,
+	reply: FastifyReply,
+	id: number,
+) {
+	try {
+		const data = request.body;
+		const authUser = request.user;
+
+		const response = await updateResService(id, data, authUser);
+
+		return reply.code(201).send(response);
+	} catch (error) {
+		if (error instanceof Error) {
+			console.error(error.message);
+			reply.code(401).send({ message: error.message });
+			return;
+		}
+
+		console.error("Aconteceu um erro inesperado!");
+		reply.code(500).send("Erro inesperado!");
 	}
 }

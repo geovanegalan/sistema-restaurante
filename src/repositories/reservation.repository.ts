@@ -106,7 +106,9 @@ export async function updateReservation(id: number, data: resUpdateInput) {
 			}
 		}
 
-		if (data.date !== undefined) {
-		}
+		return tx.reservation.update({
+			where: { id },
+			data,
+		});
 	});
 }
