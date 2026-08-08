@@ -1,0 +1,6 @@
+.image-container {
+	background: url("../src/assets/restaurant.png");
+	background-position: center;
+	background-repeat: no-repeat;
+	background-size: cover;
+}

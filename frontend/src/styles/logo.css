@@ -1,0 +1,8 @@
+.logo {
+	background: url("../assets/res_logo.png");
+	background-position: center;
+	background-repeat: no-repeat;
+	background-size: cover;
+	width: 6.25rem;
+	height: 6.25rem;
+}
