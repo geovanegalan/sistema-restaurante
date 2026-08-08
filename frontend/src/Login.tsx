@@ -1,6 +1,8 @@
 import { useState } from "react";
 import "./styles/login.css";
 import Logo from "./components/Logo.tsx";
+import SignupInputs from "./components/signupInputs.tsx";
+import LoginInputs from "./components/loginInputs.tsx";
 
 function Login() {
 	const [abaAtiva, setAbaAtiva] = useState<"login" | "signup">("login");
@@ -21,7 +23,7 @@ function Login() {
 					<p className="text-primary"> Excellence in every reservation</p>
 				</div>
 
-				<div className="w-2/6 flex" role="tablist">
+				<div className="w-3/6 flex" role="tablist">
 					<button
 						role="tab"
 						onClick={() => changeInputs("login")}
@@ -47,6 +49,10 @@ function Login() {
 					>
 						Sign up
 					</button>
+				</div>
+
+				<div className="w-3/6">
+					{abaAtiva === "signup" ? <SignupInputs /> : <LoginInputs />}
 				</div>
 			</div>
 		</div>
