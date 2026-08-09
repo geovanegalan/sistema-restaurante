@@ -3,6 +3,7 @@ import "./styles/login.css";
 import Logo from "./components/Logo.tsx";
 import SignupInputs from "./components/signupInputs.tsx";
 import LoginInputs from "./components/loginInputs.tsx";
+import { Toaster } from "sonner";
 
 function Login() {
 	const [abaAtiva, setAbaAtiva] = useState<"login" | "signup">("login");
@@ -55,6 +56,8 @@ function Login() {
 					{abaAtiva === "signup" ? <SignupInputs /> : <LoginInputs />}
 				</div>
 			</div>
+
+			<Toaster />
 		</div>
 	);
 }

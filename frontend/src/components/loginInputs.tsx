@@ -1,22 +1,78 @@
+import { zodResolver } from "@hookform/resolvers/zod";
+import { useForm } from "react-hook-form";
+import z from "zod";
+import { toast } from "sonner";
+import { api } from "../services/api";
+
 function LoginInputs() {
+	const schema = z.object({
+		email: z.email(),
+		password: z.string().min(6),
+	});
+
+	type LoginInput = z.infer<typeof schema>;
+
+	const {
+		register,
+		handleSubmit,
+		formState: { errors },
+	} = useForm({
+		resolver: zodResolver(schema),
+	});
+
+	async function onSubmit(data: LoginInput) {
+		try {
+			const response = await api("/login", {
+				method: "POST",
+				headers: {
+					"Content-Type": "application/json",
+				},
+				body: JSON.stringify(data),
+			});
+
+			console.log(response);
+			localStorage.setItem("token", response.token);
+
+			//redirecionar pra página inicial (ainda não fiz)
+		} catch (error: unknown) {
+			const errorMessage =
+				error instanceof Error ? error.message : "Erro inesperado";
+
+			toast.error("Erro", {
+				description: errorMessage,
+				duration: 30,
+				className:
+					"bg-white border border-red-200 shadow-2xl rounded-xl p-4 flex flex-col items-center text-center",
+			});
+		}
+	}
+
 	return (
-		<form noValidate className="grid grid-cols-2 gap-5 w-full">
+		<form
+			noValidate
+			className="grid grid-cols-2 gap-5 w-full"
+			onSubmit={handleSubmit(onSubmit)}
+		>
 			<input
 				className="bg-on-primary h-10 p-2 border-b focus:outline-none col-span-2 "
 				type="email"
-				name="email"
-				id="email"
 				placeholder="Email Address"
-				required
+				{...register("email")}
 			/>
+			{errors.email && (
+				<p className="text-error text-xs col-span-1">{errors.email.message}</p>
+			)}
 			<input
 				className="bg-on-primary h-10 p-2 border-b focus:outline-none col-span-2 "
 				type="password"
-				name="password"
-				id="password"
 				placeholder="Password"
-				required
+				{...register("password")}
 			/>
+			{errors.password && (
+				<p className="text-error text-xs col-span-1">
+					{errors.password.message}
+				</p>
+			)}
 
 			<div className="flex justify-between items-center col-span-2">
 				<label className="flex items-center gap-2">
