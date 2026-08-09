@@ -3,12 +3,15 @@ import { useForm } from "react-hook-form";
 import z from "zod";
 import { toast } from "sonner";
 import { api } from "../services/api";
+import { useNavigate } from "react-router-dom";
 
 function LoginInputs() {
 	const schema = z.object({
 		email: z.email(),
 		password: z.string().min(6),
 	});
+
+	const navigate = useNavigate();
 
 	type LoginInput = z.infer<typeof schema>;
 
@@ -33,7 +36,7 @@ function LoginInputs() {
 			console.log(response);
 			localStorage.setItem("token", response.token);
 
-			//redirecionar pra página inicial (ainda não fiz)
+			navigate("/mainpage");
 		} catch (error: unknown) {
 			const errorMessage =
 				error instanceof Error ? error.message : "Erro inesperado";
